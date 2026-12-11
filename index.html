@@ -72,9 +72,27 @@ footer{text-align:center;padding:45px 20px;color:#a98b97;border-top:1px solid va
 .particle{position:absolute;top:-20px;animation:fall linear forwards;font-size:20px}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
 
-.candle{transition:transform .25s,opacity .25s;filter:drop-shadow(0 0 8px #ffbd5c)}
-.candle.blown{opacity:.45;filter:grayscale(1);transform:translateY(5px) scale(.9)}
-#birthdayCake.cut{animation:none;transform:scale(1.04);filter:drop-shadow(0 0 20px #e7a0b4)}
+/* Birthday candle flames: warm glow and natural flicker */
+.candle{position:relative;width:34px;height:92px;padding:0;border:0;background:transparent;display:inline-flex;align-items:flex-end;justify-content:center;transition:transform .25s,opacity .25s}
+.candle-stick{position:relative;display:block;width:16px;height:62px;border-radius:5px 5px 3px 3px;background:repeating-linear-gradient(135deg,#fff0d8 0 7px,#e9b9c4 7px 12px);box-shadow:inset -3px 0 5px #9c596c,0 0 10px #e7a0b455}
+.candle-stick:after{content:"";position:absolute;top:-5px;left:7px;width:2px;height:8px;background:#30202a}
+.candle-flame{position:absolute;top:0;left:50%;width:15px;height:25px;transform:translateX(-50%);transform-origin:50% 90%;border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8c9 0 17%,#ffd45d 38%,#ff8b32 68%,#e84d25 100%);box-shadow:0 0 8px 3px #ffb43d,0 0 22px 8px #ff8c315c;animation:flameFlicker .16s infinite alternate}
+.candle-flame:after{content:"";position:absolute;left:5px;top:7px;width:5px;height:12px;border-radius:50%;background:#fff9df;filter:blur(1px)}
+@keyframes flameFlicker{from{transform:translateX(-50%) rotate(-4deg) scale(.94,1)}to{transform:translateX(-50%) rotate(5deg) scale(1.06,.94)}}
+.candle.blown{opacity:.8;transform:translateY(3px)}
+.candle.blown .candle-flame{animation:flameOut .45s ease-out forwards}
+.candle.blown .candle-flame:before{content:"";position:absolute;left:4px;top:-17px;width:9px;height:23px;border-radius:50%;background:linear-gradient(90deg,transparent,#c8bdc5aa,transparent);filter:blur(3px);animation:smokeRise 1.2s ease-out forwards}
+@keyframes flameOut{0%{opacity:1;transform:translateX(-50%) scale(1)}35%{opacity:.9;transform:translateX(-50%) rotate(35deg) scale(.8,.7)}100%{opacity:0;transform:translate(-50%,-8px) scale(.1,.2)}}
+@keyframes smokeRise{to{opacity:0;transform:translate(-5px,-25px) scale(2)}}
+#birthdayCake{position:relative;display:inline-block;min-width:120px;min-height:110px;animation:float 2s infinite;cursor:pointer;filter:drop-shadow(0 8px 12px #0007)}
+#birthdayCake .cake-whole{display:inline-block;transform-origin:55% 75%;font-size:6rem}
+#birthdayCake .cake-slice{position:absolute;right:-5px;bottom:3px;font-size:3.5rem;opacity:0;transform:translate(-12px,5px) rotate(-12deg) scale(.65);pointer-events:none}
+#birthdayCake.cut{animation:cakeCelebrate .7s ease both;filter:drop-shadow(0 0 20px #e7a0b4)}
+#birthdayCake.cut .cake-whole{animation:cakeSeparate .8s ease forwards}
+#birthdayCake.cut .cake-slice{animation:sliceReveal .8s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cakeCelebrate{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-4deg)}65%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1.04)}}
+@keyframes cakeSeparate{to{transform:translateX(-12px) rotate(-5deg) scale(.92)}}
+@keyframes sliceReveal{to{opacity:1;transform:translate(15px,-5px) rotate(8deg) scale(1)}}
 \n@media(max-width:600px){.gifts{grid-template-columns:repeat(2,1fr)}section{padding:65px 16px}.nav{gap:12px}.nav a{font-size:.7rem}.panel{padding:20px}}
 </style>
 </head>
@@ -131,12 +149,12 @@ footer{text-align:center;padding:45px 20px;color:#a98b97;border-top:1px solid va
   <div class="kicker">Little moments, kept forever</div><h2>Photo Gallery</h2>
   <p class="center">Add your photos inside the <b>photos</b> folder using the filenames below.</p>
   <div class="grid">
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo1.jpg" alt="Photo 1" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo1.jpg</div>'"></div>
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo2.jpg" alt="Photo 2" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo2.jpg</div>'"></div>
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo3.jpg" alt="Photo 3" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo3.jpg</div>'"></div>
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo4.jpg" alt="Photo 4" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo4.jpg</div>'"></div>
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo5.jpg" alt="Photo 5" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo5.jpg</div>'"></div>
-    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo6.jpg" alt="Photo 6" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>📷<br>Add photos/photo6.jpg</div>'"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo1.jpg" alt="Photo 1" onerror="showImageFallback(this, 'photos/photo1.jpg')"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo2.jpg" alt="Photo 2" onerror="showImageFallback(this, 'photos/photo2.jpg')"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo3.jpg" alt="Photo 3" onerror="showImageFallback(this, 'photos/photo3.jpg')"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo4.jpg" alt="Photo 4" onerror="showImageFallback(this, 'photos/photo4.jpg')"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo5.jpg" alt="Photo 5" onerror="showImageFallback(this, 'photos/photo5.jpg')"></div>
+    <div class="photo" onclick="openPhoto(this)"><img src="photos/photo6.jpg" alt="Photo 6" onerror="showImageFallback(this, 'photos/photo6.jpg')"></div>
   </div>
 </section>
 
@@ -161,10 +179,10 @@ footer{text-align:center;padding:45px 20px;color:#a98b97;border-top:1px solid va
   <div class="kicker">A break from the spooky stuff</div><h2>Funny Video Corner</h2>
   <p class="center">Put your own MP4 clips in the <b>memes</b> folder. Missing videos will show a reminder.</p>
   <div class="grid">
-    <div class="panel video"><h3>Doom Dance</h3><video controls playsinline preload="metadata"><source src="memes/doom-dance.mp4" type="video/mp4">Your browser does not support video.</video></div>
-    <div class="panel video"><h3>Funny Moment</h3><video controls playsinline preload="metadata"><source src="memes/doom-funny.mp4" type="video/mp4">Your browser does not support video.</video></div>
-    <div class="panel video"><h3>Funny Cat</h3><video controls playsinline preload="metadata"><source src="memes/funny-cat.mp4" type="video/mp4">Your browser does not support video.</video></div>
-    <div class="panel video"><h3>Funny Dance</h3><video controls playsinline preload="metadata"><source src="memes/funny-dance.mp4" type="video/mp4">Your browser does not support video.</video></div>
+    <div class="panel video"><h3>Doom Dance</h3><video controls playsinline preload="metadata" onerror="showVideoFallback(this, 'memes/doom-dance.mp4')"><source src="memes/doom-dance.mp4" type="video/mp4">Your browser does not support video.</video></div>
+    <div class="panel video"><h3>Funny Moment</h3><video controls playsinline preload="metadata" onerror="showVideoFallback(this, 'memes/doom-funny.mp4')"><source src="memes/doom-funny.mp4" type="video/mp4">Your browser does not support video.</video></div>
+    <div class="panel video"><h3>Funny Cat</h3><video controls playsinline preload="metadata" onerror="showVideoFallback(this, 'memes/funny-cat.mp4')"><source src="memes/funny-cat.mp4" type="video/mp4">Your browser does not support video.</video></div>
+    <div class="panel video"><h3>Funny Dance</h3><video controls playsinline preload="metadata" onerror="showVideoFallback(this, 'memes/funny-dance.mp4')"><source src="memes/funny-dance.mp4" type="video/mp4">Your browser does not support video.</video></div>
   </div>
 </section>
 
@@ -209,11 +227,11 @@ footer{text-align:center;padding:45px 20px;color:#a98b97;border-top:1px solid va
   <div class="panel center">
     <p id="cakeInstruction">Suporna, make a wish! Tap the candles to blow them out.</p>
     <div id="cakeCandles" style="display:flex;justify-content:center;gap:20px;font-size:2.4rem;margin:12px 0">
-      <button class="candle" aria-label="Blow out candle 1" onclick="blowCandle(this)" style="background:none;border:0;font-size:2.5rem">🕯️</button>
-      <button class="candle" aria-label="Blow out candle 2" onclick="blowCandle(this)" style="background:none;border:0;font-size:2.5rem">🕯️</button>
-      <button class="candle" aria-label="Blow out candle 3" onclick="blowCandle(this)" style="background:none;border:0;font-size:2.5rem">🕯️</button>
+      <button class="candle" aria-label="Blow out candle 1" onclick="blowCandle(this)"><span class="candle-flame"></span><span class="candle-stick"></span></button>
+      <button class="candle" aria-label="Blow out candle 2" onclick="blowCandle(this)"><span class="candle-flame"></span><span class="candle-stick"></span></button>
+      <button class="candle" aria-label="Blow out candle 3" onclick="blowCandle(this)"><span class="candle-flame"></span><span class="candle-stick"></span></button>
     </div>
-    <div id="birthdayCake" style="font-size:6rem;animation:float 2s infinite;cursor:pointer" title="Cut the cake" onclick="cutCake()">🎂</div>
+    <div id="birthdayCake" title="Cut the cake" onclick="cutCake()"><span class="cake-whole">🎂</span><span class="cake-slice" aria-hidden="true">🍰</span></div>
     <p id="cakeStatus">First blow out all three candles. Then tap the cake to cut it.</p>
     <button class="btn" id="cutCakeBtn" onclick="cutCake()" disabled style="opacity:.5;cursor:not-allowed">Cut the cake 🍰</button>
     <div id="cakeShareArea" style="display:none;margin-top:20px">
@@ -254,9 +272,30 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
+function showImageFallback(img, path){
+  const card=img && img.parentElement;
+  if(!card)return;
+  img.remove();
+  const placeholder=document.createElement('div');
+  placeholder.className='placeholder';
+  placeholder.textContent='📷 Add ' + path;
+  card.appendChild(placeholder);
+  card.style.cursor='default';
+}
+function showVideoFallback(video, path){
+  if(!video || video.dataset.fallbackShown==='true')return;
+  video.dataset.fallbackShown='true';
+  video.pause();
+  video.removeAttribute('controls');
+  video.style.display='none';
+  const notice=document.createElement('p');
+  notice.className='placeholder';
+  notice.textContent='🎬 Add video file: ' + path;
+  video.insertAdjacentElement('afterend',notice);
+}
 function openPhoto(card){
   const img=card.querySelector('img');
-  if(!img || !img.getAttribute('src'))return;
+  if(!img || !img.getAttribute('src') || !img.complete || img.naturalWidth===0)return;
   document.getElementById('lightboxImg').src=img.src;
   document.getElementById('lightbox').style.display='flex';
 }
@@ -327,13 +366,14 @@ function confetti(amount=45){
     area.appendChild(el);setTimeout(()=>el.remove(),6000);
   }
 }
-function celebrate(amount=55){confetti(amount)}\n
+function celebrate(amount=55){confetti(amount)}
+
 let blownCandles=0;
 function blowCandle(button){
   if(button.classList.contains('blown')) return;
   button.classList.add('blown');
-  button.textContent='💨';
   button.setAttribute('aria-label','Candle blown out');
+  button.setAttribute('disabled','disabled');
   blownCandles++;
   spookySound(); // soft synthesized sound effect, no external audio required
   const status=document.getElementById('cakeStatus');
@@ -355,7 +395,6 @@ function cutCake(){
   const cake=document.getElementById('birthdayCake');
   if(cake.classList.contains('cut')) return;
   cake.classList.add('cut');
-  cake.textContent='🍰';
   document.getElementById('cakeInstruction').textContent='The birthday cake is cut! Happy Birthday, Suporna! ❤️';
   document.getElementById('cakeStatus').textContent='A slice of happiness for everyone!';
   document.getElementById('cutCakeBtn').textContent='Cake is served! 🍰';
